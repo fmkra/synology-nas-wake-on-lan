@@ -1,0 +1,6 @@
+*.local.php
+*.local.php.*
+.DS_Store
+.idea/
+.vscode/
+*.log
