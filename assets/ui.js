@@ -1,11 +1,15 @@
-const password = document.querySelector('#password');
 const reveal = document.querySelector('.reveal');
+const eye = reveal?.querySelector('use');
 
-if (password && reveal) {
+if (eye) {
   reveal.hidden = false;
   reveal.addEventListener('click', () => {
+    // Autofill extensions may wrap or replace the input after the page loads.
+    const password = document.getElementById('password');
+    if (!password) return;
     const visible = password.type === 'password';
     password.type = visible ? 'text' : 'password';
+    eye.setAttribute('href', visible ? 'assets/icons.svg#eye-off' : 'assets/icons.svg#eye');
     reveal.setAttribute('aria-label', visible ? 'Ukryj hasło' : 'Pokaż hasło');
     password.focus({ preventScroll: true });
   });

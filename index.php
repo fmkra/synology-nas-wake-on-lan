@@ -70,8 +70,8 @@ function wakeButton(string $id, array $device, string $query = ''): void
   <meta name="theme-color" content="#eff0fb">
   <title><?= escape($title) ?> · Wake-on-LAN</title>
   <link rel="icon" href="assets/computer.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/ui.js" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=2">
+  <script src="assets/ui.js?v=2" defer></script>
 </head>
 <body>
 <main class="panel <?= !$authenticated ? 'login' : ($single ? 'single' : 'dashboard') ?>">
@@ -109,7 +109,7 @@ function wakeButton(string $id, array $device, string $query = ''): void
         <input name="password" id="password" type="password" autocomplete="current-password"
                placeholder="Wpisz hasło" required maxlength="1024" <?= $error ? 'aria-invalid="true"' : '' ?>>
         <button class="reveal" type="button" aria-label="Pokaż hasło" hidden>
-          <?php icon('eye'); icon('eye-off') ?>
+          <?php icon('eye') ?>
         </button>
       </div>
       <button type="submit" class="primary">Zaloguj się <?php icon('arrow') ?></button>

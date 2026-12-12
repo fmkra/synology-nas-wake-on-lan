@@ -91,9 +91,8 @@ input { outline: none; min-width: 0; flex: 1; width: 100%; color: var(--ink); pa
 input::placeholder { color: #818399 }
 .reveal { width: 48px; height: 48px; flex: none }
 .reveal:hover { color: var(--violet) }
-/* Password managers can insert controls between the input and the eye button. */
-input[type=password] ~ .reveal .icon:last-child,
-input[type=text] ~ .reveal .icon:first-child { display: none }
+/* Use our own reveal control in browsers with a built-in password toggle. */
+#password::-ms-reveal { display: none }
 .primary {
   min-height: 51px;
   width: 100%;
